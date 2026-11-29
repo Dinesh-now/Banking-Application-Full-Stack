@@ -1,26 +1,28 @@
 package com.example.BankingApplicationFSD.dto;
 
 public class AccountResponseDTO {
-	
+
 	private int id;
 	private String accountNumber;
 	private double balance;
-	
+
 	private int userId;
 	private String userName;
 	private String userEmail;
-	
-	public AccountResponseDTO() {}
-	
-	public AccountResponseDTO(int id,String accountNumber,double balance,int userId,String userName,String userEmail) {
-		this.id=id;
-		this.accountNumber=accountNumber;
-		this.balance=balance;
-		
-		this.userId=userId;
-		this.userName=userName;
-		this.userEmail=userEmail;
-		}
+
+	public AccountResponseDTO() {
+	}
+
+	public AccountResponseDTO(int id, String accountNumber, double balance, int userId, String userName,
+			String userEmail) {
+		this.id = id;
+		this.accountNumber = accountNumber;
+		this.balance = balance;
+
+		this.userId = userId;
+		this.userName = userName;
+		this.userEmail = userEmail;
+	}
 
 	public int getId() {
 		return id;
@@ -68,7 +70,6 @@ public class AccountResponseDTO {
 
 	public void setUserEmail(String userEmail) {
 		this.userEmail = userEmail;
-	}	
-	
-	
+	}
+
 }

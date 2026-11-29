@@ -13,5 +13,9 @@ public interface TransactionRepository  extends JpaRepository<Transaction, Integ
 	 List<Transaction> findByAccountUserEmail(String email);
 	 
 	 Page<Transaction> findByAccountUserEmail(String email, Pageable pageable);
+	 
+	 List<Transaction> findByAccountUserEmailAndTypeIgnoreCase(
+		        String email, String type);
+	 
 
 }

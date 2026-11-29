@@ -36,15 +36,15 @@ public class AccountService {
 	    );
 	}
 	
-	public Account saveAccount(Account account) {
-		int userId=account.getUser().getId();
-		
-		User user=userRepository.findById(userId).orElse(null);
-		if(user!=null) {
-			account.setUser(user);
-		    return accountRepository.save(account);
-		}
-		return null;
+	public Account saveAccount(Account account, String email) {
+
+	    User user = userRepository.findByEmail(email)
+	            .orElseThrow(() -> new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND, "User not found"));
+
+	    account.setUser(user);
+
+	    return accountRepository.save(account);
 	}
 	
 	public List<Account> getAllAccounts(){
@@ -72,22 +72,17 @@ public class AccountService {
 	
 	public Account updateAccount(int id, Account account, String email) {
 
-	    Account existingAccount =
-	            accountRepository.findById(id).orElse(null);
+	    Account existingAccount = accountRepository.findById(id)
+	            .orElseThrow(() -> new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND, "Account not found"));
 
-	    if (existingAccount == null) {
-	        return null;
-	    }
-
-	  
 	    if (!existingAccount.getUser().getEmail().equals(email)) {
-	        return null;
+	        throw new ResponseStatusException(
+	                HttpStatus.FORBIDDEN, "You cannot update this account");
 	    }
 
 	    existingAccount.setAccountNumber(account.getAccountNumber());
 	    existingAccount.setBalance(account.getBalance());
-
-	 
 
 	    return accountRepository.save(existingAccount);
 	}

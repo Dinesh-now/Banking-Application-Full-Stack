@@ -23,9 +23,17 @@ public class AccountController {
 		this.accountService=accountService;
 	}
 	
+	
 	@PostMapping("/accounts")
-	public AccountResponseDTO createAccount(@RequestBody Account account) {
-	    Account savedAccount = accountService.saveAccount(account);
+	public AccountResponseDTO createAccount(
+	        @RequestBody Account account,
+	        Authentication authentication) {
+
+	    Account savedAccount = accountService.saveAccount(
+	            account,
+	            authentication.getName()
+	    );
+
 	    return accountService.convertToDTO(savedAccount);
 	}
 	
@@ -46,10 +54,6 @@ public class AccountController {
 	            authentication.getName()
 	    );
 
-	    if (account == null) {
-	        return null;
-	    }
-
 	    return accountService.convertToDTO(account);
 	}
 	
@@ -65,11 +69,6 @@ public class AccountController {
 	            authentication.getName()
 	    );
 
-	    if (updatedAccount == null) {
-	        return null;
-	    }
-	    
-	    
 	    return accountService.convertToDTO(updatedAccount);
 	}
 }

@@ -1,6 +1,6 @@
 package com.example.BankingApplicationFSD.controller;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.Authentication;
+
 import java.util.stream.Collectors;
 import java.util.List;
 import com.example.BankingApplicationFSD.dto.TransactionResponseDTO;
@@ -25,14 +25,17 @@ public class TransactionController {
 	public TransactionController(TransactionService transactionService) {
 		this.transactionService=transactionService;
 	}
-	
 	@PostMapping("/transactions")
-	public Transaction createTransaction(
+	public TransactionResponseDTO createTransaction(
 	        @RequestBody Transaction transaction,
 	        Authentication authentication) {
 
-	    return transactionService.saveTransaction(
-	            transaction, authentication.getName());
+	    Transaction savedTransaction = transactionService.saveTransaction(
+	            transaction,
+	            authentication.getName()
+	    );
+
+	    return transactionService.convertToDTO(savedTransaction);
 	}
 	
 	@GetMapping("/transactions")
@@ -57,32 +60,46 @@ public class TransactionController {
 	    return transactionService.convertToDTO(transaction);
 	}
 	@PutMapping("/transactions/{id}")
-	public Transaction updateTransaction(
+	public TransactionResponseDTO updateTransaction(
 	        @PathVariable int id,
 	        @RequestBody Transaction transaction,
 	        Authentication authentication) {
 
-	    return transactionService.updateTransaction(
-	            id, transaction, authentication.getName());
+	    Transaction updatedTransaction = transactionService.updateTransaction(
+	            id,
+	            transaction,
+	            authentication.getName()
+	    );
+
+	    return transactionService.convertToDTO(updatedTransaction);
 	}
 	@PostMapping("/accounts/{accountId}/deposit")
-	public Transaction deposit(
+	public TransactionResponseDTO deposit(
 	        @PathVariable int accountId,
 	        @RequestParam double amount,
 	        Authentication authentication) {
 
-	    return transactionService.deposit(
-	            accountId, amount, authentication.getName());
+	    Transaction transaction = transactionService.deposit(
+	            accountId,
+	            amount,
+	            authentication.getName()
+	    );
+
+	    return transactionService.convertToDTO(transaction);
 	}
-	
 	@PostMapping("/accounts/{accountId}/withdraw")
-	public Transaction withdraw(
+	public TransactionResponseDTO withdraw(
 	        @PathVariable int accountId,
 	        @RequestParam double amount,
 	        Authentication authentication) {
 
-	    return transactionService.withdraw(
-	            accountId, amount, authentication.getName());
+	    Transaction transaction = transactionService.withdraw(
+	            accountId,
+	            amount,
+	            authentication.getName()
+	    );
+
+	    return transactionService.convertToDTO(transaction);
 	}
 	
 	@PostMapping("/accounts/transfer")
@@ -100,21 +117,28 @@ public class TransactionController {
 	}
 	
 	@GetMapping("/pagination")
-	public Page<Transaction> getTransactionsWithPagination(
+	public Page<TransactionResponseDTO> getTransactionsWithPagination(
 	        @RequestParam(defaultValue = "0") int page,
 	        @RequestParam(defaultValue = "5") int size,
 	        Authentication authentication) {
 
 	    return transactionService.getTransactionsWithPagination(
-	            page, size, authentication.getName());
+	            page,
+	            size,
+	            authentication.getName()
+	    ).map(transactionService::convertToDTO);
 	}
 	
 	@GetMapping("/transactions/search")
-	public List<Transaction> searchTransactionsByType(
+	public List<TransactionResponseDTO> searchTransactionsByType(
 	        @RequestParam String type,
 	        Authentication authentication) {
 
 	    return transactionService.searchTransactionsByType(
-	            type, authentication.getName());
+	            type,
+	            authentication.getName()
+	    ).stream()
+	     .map(transactionService::convertToDTO)
+	     .collect(Collectors.toList());
 	}
 }

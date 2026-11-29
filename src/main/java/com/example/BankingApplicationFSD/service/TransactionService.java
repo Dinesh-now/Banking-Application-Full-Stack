@@ -57,7 +57,7 @@ public class TransactionService {
 	    return transactionRepository.save(transaction);
 	}
 	
-	
+	@Transactional
 	public Transaction deposit(int accountId, double amount, String email) {
 
 	    if (amount <= 0) {
@@ -88,6 +88,7 @@ public class TransactionService {
 
 	    return transactionRepository.save(transaction);
 	}
+	@Transactional
 	public Transaction withdraw(int accountId, double amount, String email) {
 
 	    if (amount <= 0) {
@@ -240,11 +241,8 @@ public class TransactionService {
 	
 	public List<Transaction> searchTransactionsByType(String type, String email) {
 
-	    return transactionRepository.findByAccountUserEmail(email)
-	            .stream()
-	            .filter(transaction ->
-	                    transaction.getType().equalsIgnoreCase(type))
-	            .toList();
+	    return transactionRepository
+	            .findByAccountUserEmailAndTypeIgnoreCase(email, type);
 	}
 	
 }
