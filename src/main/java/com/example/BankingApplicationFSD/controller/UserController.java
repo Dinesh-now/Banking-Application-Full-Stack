@@ -1,5 +1,5 @@
 package com.example.BankingApplicationFSD.controller;
-
+import org.springframework.security.core.Authentication;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -42,14 +42,25 @@ public class UserController {
 	}
 	
 	@GetMapping("/users/{id}")
-	public UserResponseDTO getUserById(@PathVariable int id) {
-		User user=userService.getUserById(id);
-		return userService.convertToDTO(user);
+	public UserResponseDTO getUserById(
+	        @PathVariable int id,
+	        Authentication authentication) {
+
+	    User user = userService.getUserById(id, authentication.getName());
+
+	    return userService.convertToDTO(user);
 	}
+	
 	@PutMapping("/users/{id}")
-	public UserResponseDTO updateUser(@PathVariable int id,@Valid @RequestBody User user) {
-		User updatedUser=userService.updateUser(id, user);
-		return userService.convertToDTO(updatedUser);
+	public UserResponseDTO updateUser(
+	        @PathVariable int id,
+	        @RequestBody User user,
+	        Authentication authentication) {
+
+	    User updatedUser = userService.updateUser(
+	            id, user, authentication.getName());
+
+	    return userService.convertToDTO(updatedUser);
 	}
 	
 	@DeleteMapping("/users/{id}")

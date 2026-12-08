@@ -43,6 +43,7 @@ public class AccountService {
 	                    HttpStatus.NOT_FOUND, "User not found"));
 
 	    account.setUser(user);
+	    account.setBalance(0);
 
 	    return accountRepository.save(account);
 	}
@@ -82,10 +83,10 @@ public class AccountService {
 	    }
 
 	    existingAccount.setAccountNumber(account.getAccountNumber());
-	    existingAccount.setBalance(account.getBalance());
 
 	    return accountRepository.save(existingAccount);
 	}
+	
 	
 	public List<AccountResponseDTO> getAllAccountsDTO() {
 	    return accountRepository.findAll()

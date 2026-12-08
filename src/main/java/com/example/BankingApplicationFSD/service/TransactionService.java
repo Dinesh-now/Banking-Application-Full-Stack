@@ -39,23 +39,6 @@ public class TransactionService {
 	    );
 	}
 	
-	public Transaction saveTransaction(Transaction transaction, String email) {
-
-	    int accountId = transaction.getAccount().getId();
-
-	    Account account = accountRepository.findById(accountId)
-	            .orElseThrow(() -> new ResponseStatusException(
-	                    HttpStatus.NOT_FOUND, "Account not found"));
-
-	    if (!account.getUser().getEmail().equals(email)) {
-	        throw new ResponseStatusException(
-	                HttpStatus.FORBIDDEN, "You cannot access this account");
-	    }
-
-	    transaction.setAccount(account);
-
-	    return transactionRepository.save(transaction);
-	}
 	
 	@Transactional
 	public Transaction deposit(int accountId, double amount, String email) {

@@ -25,18 +25,7 @@ public class TransactionController {
 	public TransactionController(TransactionService transactionService) {
 		this.transactionService=transactionService;
 	}
-	@PostMapping("/transactions")
-	public TransactionResponseDTO createTransaction(
-	        @RequestBody Transaction transaction,
-	        Authentication authentication) {
-
-	    Transaction savedTransaction = transactionService.saveTransaction(
-	            transaction,
-	            authentication.getName()
-	    );
-
-	    return transactionService.convertToDTO(savedTransaction);
-	}
+	
 	
 	@GetMapping("/transactions")
 	public List<TransactionResponseDTO> getAllTransactions(
@@ -59,20 +48,7 @@ public class TransactionController {
 
 	    return transactionService.convertToDTO(transaction);
 	}
-	@PutMapping("/transactions/{id}")
-	public TransactionResponseDTO updateTransaction(
-	        @PathVariable int id,
-	        @RequestBody Transaction transaction,
-	        Authentication authentication) {
-
-	    Transaction updatedTransaction = transactionService.updateTransaction(
-	            id,
-	            transaction,
-	            authentication.getName()
-	    );
-
-	    return transactionService.convertToDTO(updatedTransaction);
-	}
+	
 	@PostMapping("/accounts/{accountId}/deposit")
 	public TransactionResponseDTO deposit(
 	        @PathVariable int accountId,

@@ -1,5 +1,6 @@
 package com.example.BankingApplicationFSD.controller;
-
+import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 import com.example.BankingApplicationFSD.dto.LoanStatusUpdateDTO;
 import com.example.BankingApplicationFSD.dto.LoanResponseDTO;
@@ -97,4 +98,23 @@ public class LoanController {
 	    return loanService.convertToDTO(updatedLoan);
 	}
 	
+	@GetMapping("loans/pagination")
+	public Page<LoanResponseDTO> getLoansWithPagination(
+	        Authentication authentication,
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "5") int size) {
+
+	    return loanService.getLoansWithPagination(
+	            authentication.getName(), page, size);
+	}
+	
+	
+	@GetMapping("/loans/search")
+	public List<LoanResponseDTO> searchLoansByStatus(
+	        Authentication authentication,
+	        @RequestParam String status) {
+
+	    return loanService.searchLoansByStatus(
+	            authentication.getName(), status);
+	}
 }
